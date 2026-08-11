@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>移动端研发自测验收平台</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>移动端研发自测验收平台</h1>
+        <p>统一管理多端测试设备，支持代码构建、安装验收、日志采集和冒烟测试。</p>
+      </div>
+      <button class="primary" id="refreshBtn">刷新设备</button>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <div class="section-title">
+          <div>
+            <h2>设备池</h2>
+            <p>真实设备优先展示；本机未连接设备时使用演示设备。</p>
+          </div>
+          <span class="badge" id="deviceCount">0 台</span>
+        </div>
+        <div class="device-grid" id="deviceGrid"></div>
+      </section>
+
+      <aside class="side">
+        <section class="panel compact">
+          <h2>当前设备</h2>
+          <div id="selectedDevice" class="empty">请选择一台设备</div>
+        </section>
+
+        <section class="panel compact">
+          <h2>预约设备</h2>
+          <form id="reserveForm">
+            <label>使用人<input name="owner" value="程序" /></label>
+            <label>用途<input name="purpose" value="冒烟测试 / 回归验证" /></label>
+            <label>时长<input name="minutes" type="number" min="1" value="60" /></label>
+            <button class="primary" type="submit">预约</button>
+            <button class="ghost" type="button" id="releaseBtn">释放</button>
+          </form>
+        </section>
+
+        <section class="panel compact">
+          <h2>安装包</h2>
+          <form id="installForm">
+            <input type="file" name="package" />
+            <button class="primary" type="submit">上传并安装</button>
+          </form>
+        </section>
+
+        <section class="panel compact">
+          <h2>自动化验收</h2>
+          <form id="smokeForm">
+            <label>包名<input name="package_name" value="com.demo.app" /></label>
+            <button class="primary" type="submit">执行冒烟测试</button>
+          </form>
+        </section>
+      </aside>
+
+      <section class="panel wide">
+        <div class="section-title">
+          <div>
+            <h2>代码构建与一键验收</h2>
+            <p>选择本地代码仓库，执行构建命令，自动定位安装包并在当前设备上完成安装、冒烟、截图和日志采集。</p>
+          </div>
+        </div>
+        <form id="pipelineForm" class="pipeline-form">
+          <label>仓库路径<input name="repo_path" value="/Users/chengxu/Desktop/mobile-device-cloud-platform/demo_app" /></label>
+          <label>构建命令<input name="build_command" value="python build_demo_app.py" /></label>
+          <label>产物匹配<input name="artifact_pattern" value="dist/*.apk" /></label>
+          <label>应用包名<input name="package_name" value="com.demo.app" /></label>
+          <label>模拟器启动命令（可选）<input name="emulator_command" placeholder="例如 emulator -avd Pixel_7_API_35" /></label>
+          <button class="primary" type="submit">一键构建并验收</button>
+        </form>
+      </section>
+
+      <section class="panel wide">
+        <div class="section-title">
+          <div>
+            <h2>操作台</h2>
+            <p>截图、日志和冒烟报告会保存在本地 data 目录，可用于问题定位。</p>
+          </div>
+          <div class="actions">
+            <button class="ghost" id="screenBtn">截图</button>
+            <button class="ghost" id="logBtn">采集日志</button>
+          </div>
+        </div>
+        <div class="console">
+          <div class="preview" id="preview">
+            <span>暂无截图</span>
+          </div>
+          <div class="activity">
+            <h3>执行记录</h3>
+            <div id="activityList" class="activity-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel wide">
+        <div class="section-title">
+          <div>
+            <h2>测试任务</h2>
+            <p>展示最近 20 条冒烟执行结果。</p>
+          </div>
+        </div>
+        <div class="jobs" id="jobs"></div>
+      </section>
+
+      <section class="panel wide">
+        <div class="section-title">
+          <div>
+            <h2>一键验收流水线</h2>
+            <p>展示代码构建、安装、冒烟、截图和日志采集的完整结果。</p>
+          </div>
+        </div>
+        <div class="jobs" id="pipelines"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
