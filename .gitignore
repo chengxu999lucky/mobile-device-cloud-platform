@@ -4,6 +4,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+.idea/
 
 data/
 !data/.gitkeep
@@ -11,4 +12,3 @@ data/
 demo_app/dist/
 *.log
 *.tmp
-
